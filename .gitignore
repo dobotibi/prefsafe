@@ -1,0 +1,7 @@
+# build output
+Prefsafe.app/
+dist/
+# design history and local scratch, kept out of the repo
+_design/
+.DS_Store
+*.log
