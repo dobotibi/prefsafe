@@ -15,7 +15,7 @@ if [ -f "$MM" ] && [ -f "$(dirname "$MM")/bridging.modulemap" ]; then
 YAML
   EXTRA=(-Xcc -ivfsoverlay -Xcc "$TMP/overlay.yaml")
 fi
-swiftc -O "${EXTRA[@]}" -parse-as-library -target "$(uname -m)-apple-macos14.0" \
+swiftc -O ${EXTRA[@]+"${EXTRA[@]}"} -parse-as-library -target "$(uname -m)-apple-macos14.0" \
   Sources/*.swift -o "$APP/Contents/MacOS/Prefsafe"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 [ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$APP/Contents/Resources/"

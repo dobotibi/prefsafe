@@ -10,7 +10,7 @@ if [ -f "$MM" ] && [ -f "$(dirname "$MM")/bridging.modulemap" ]; then
   echo "{ \"version\": 0, \"roots\": [ { \"type\": \"file\", \"name\": \"$MM\", \"external-contents\": \"$TMP/empty.modulemap\" } ] }" > "$TMP/overlay.yaml"
   EXTRA=(-Xcc -ivfsoverlay -Xcc "$TMP/overlay.yaml")
 fi
-swiftc "${EXTRA[@]}" Sources/Core.swift Tests/main.swift -o "$TMP/test"
+swiftc ${EXTRA[@]+"${EXTRA[@]}"} Sources/Core.swift Tests/main.swift -o "$TMP/test"
 mkdir "$TMP/home" "$TMP/sysroot"
 ADOBE_SBT_HOME="$TMP/home" ADOBE_SBT_SYSTEM_ROOT="$TMP/sysroot" "$TMP/test"
 rm -rf "$TMP"
